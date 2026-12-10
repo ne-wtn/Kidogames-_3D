@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Toybox Heist</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="flash"></div>
+
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <div class="pill title-pill"><span id="level-name"></span><span id="time">0:00</span></div>
+      <div class="pill goal" id="goal"></div>
+    </div>
+    <div class="meter-wrap">
+      <span id="eye" data-open="0"></span>
+      <div class="meter"><div id="meter-fill" data-level="low"></div></div>
+    </div>
+    <div class="hud-right">
+      <div class="pill toys" id="toys"></div>
+      <div class="pill gadget"><kbd>Q</kbd><span>Decoys</span><b id="decoys">0</b></div>
+      <div class="chip" id="status" hidden></div>
+    </div>
+  </div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="banner"></div>
+
+  <div id="loading" class="loading">Loading…</div>
+
+  <section id="title" class="screen" hidden>
+    <h1>Toybox <span>Heist</span></h1>
+    <p class="sub">Your toys got confiscated. Sneak across the bedroom and steal them back.</p>
+    <div id="cards" class="cards"></div>
+    <ul class="controls">
+      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
+      <li><kbd>Shift</kbd> run (noisy)</li>
+      <li><kbd>C</kbd> sneak</li>
+      <li><kbd>Space</kbd> jump</li>
+      <li><kbd>E</kbd> grapple</li>
+      <li><kbd>Q</kbd> decoy</li>
+      <li>drag mouse: turn camera</li>
+    </ul>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <h2>Paused</h2>
+    <div class="row">
+      <button id="resume" class="btn">Keep sneaking</button>
+      <button id="quit" class="btn ghost">Menu</button>
+    </div>
+  </section>
+
+  <section id="win" class="screen" hidden>
+    <h2>Toys rescued!</h2>
+    <div id="win-stars" class="big-stars"></div>
+    <div id="win-stats" class="stats"></div>
+    <div class="row">
+      <button id="next" class="btn">Next night</button>
+      <button id="replay" class="btn ghost">Replay</button>
+      <button id="menu" class="btn ghost">Menu</button>
+    </div>
+  </section>
+
+  <button id="mute" class="mute">Sound on</button>
+  <a class="back" href="../">← All games</a>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

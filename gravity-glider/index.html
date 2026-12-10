@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Gravity Glider</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="flash"></div>
+  <div id="boost-vignette"></div>
+
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <div class="pill score-pill"><span id="score">0</span><span id="mult" data-level="1">×1</span></div>
+      <div class="pill small"><span class="ring-icon"></span><span id="rings">0</span></div>
+    </div>
+    <div class="pill dist" id="dist">0 m</div>
+    <div class="pill hearts" id="hearts"></div>
+  </div>
+  <div id="prompt"></div>
+  <div id="popups"></div>
+
+  <div id="loading" class="loading">Loading…</div>
+
+  <section id="title" class="screen" hidden>
+    <h1>Gravity <span>Glider</span></h1>
+    <p class="sub">Flip gravity. Thread the rings. Don't fall off the sky.</p>
+    <div id="cards" class="cards"></div>
+    <p id="bank" class="bank"></p>
+    <button id="play" class="btn">Ride <kbd>Space</kbd></button>
+    <ul class="controls">
+      <li><kbd>←</kbd><kbd>→</kbd> steer</li>
+      <li><kbd>Space</kbd> flip across</li>
+      <li><kbd>Q</kbd><kbd>E</kbd> flip to walls</li>
+      <li><kbd>↓</kbd> spin trick in the air</li>
+      <li><kbd>P</kbd> pause</li>
+    </ul>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <h2>Paused</h2>
+    <button id="resume" class="btn">Keep riding</button>
+  </section>
+
+  <section id="over" class="screen" hidden>
+    <h2>Run over</h2>
+    <div id="over-stats" class="stats"></div>
+    <p id="over-unlock" class="unlock"></p>
+    <div class="row">
+      <button id="again" class="btn">Again <kbd>Space</kbd></button>
+      <button id="garage" class="btn ghost">Boards <kbd>G</kbd></button>
+    </div>
+  </section>
+
+  <button id="mute" class="mute">Sound on</button>
+  <a class="back" href="../">← All games</a>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

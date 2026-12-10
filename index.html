@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kid Games</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1640;
+      background: linear-gradient(160deg, #3a7bd5 0%, #ffd1c2 60%, #b28dff 100%); padding: 48px 24px; }
+    h1 { margin: 0 0 6px; text-align: center; font-size: 56px; font-weight: 900; color: #fff; text-shadow: 0 4px 0 rgba(29,22,64,.25); }
+    p.sub { margin: 0 0 32px; text-align: center; font-weight: 700; color: #fff; opacity: .9; }
+    h2 { max-width: 1040px; margin: 28px auto 12px; font-size: 18px; text-transform: uppercase; letter-spacing: 2px; color: #fff; }
+    .grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    /* Card radius 24, padding 16 -> swatch radius 8 (concentric). */
+    .game { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 24px; background: rgba(255,255,255,.88);
+      text-decoration: none; color: inherit; transition: transform .12s; }
+    a.game:hover { transform: translateY(-4px); }
+    .swatch { height: 120px; border-radius: 8px; display: grid; place-items: center; font-size: 26px; font-weight: 900; color: #fff; }
+    .game h3 { margin: 0; font-size: 22px; }
+    .game span { font-size: 14px; font-weight: 600; opacity: .7; }
+    .soon { opacity: .55; }
+  </style>
+</head>
+<body>
+  <h1>Kid Games</h1>
+  <p class="sub">Six games that quietly sharpen your reflexes and your brain.</p>
+  <h2>3D</h2>
+  <div class="grid">
+    <a class="game" href="./gravity-glider/">
+      <div class="swatch" style="background:linear-gradient(135deg,#3ec5ff,#ff5cf0)">Gravity Glider</div>
+      <h3>Gravity Glider</h3><span>Reflexes · predicting where you'll land</span>
+    </a>
+    <a class="game" href="./toybox-heist/">
+      <div class="swatch" style="background:linear-gradient(135deg,#17123a,#3b4a8c 60%,#ffd23c)">Toybox Heist</div>
+      <h3>Toybox Heist</h3><span>Observation · timing · using cover</span>
+    </a>
+    <a class="game" href="./arena-crafter/">
+      <div class="swatch" style="background:linear-gradient(135deg,#ff6b9a,#ffc83d 50%,#4dc3ff)">Arena Crafter</div>
+      <h3>Arena Crafter</h3><span>Multitasking · positioning · fast building</span>
+    </a>
+  </div>
+  <h2>2D</h2>
+  <div class="grid">
+    <div class="game soon"><div class="swatch" style="background:#8a7fb5">Coming soon</div><h3>Cyber-Dash Rhythm</h3><span>Timing · patterns</span></div>
+    <div class="game soon"><div class="swatch" style="background:#8a7fb5">Coming soon</div><h3>Slime-Slingers</h3><span>Angles · chain reactions</span></div>
+    <div class="game soon"><div class="swatch" style="background:#8a7fb5">Coming soon</div><h3>Keystroke Knight</h3><span>Typing speed · priorities</span></div>
+  </div>
+</body>
+</html>

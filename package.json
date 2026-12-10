@@ -1,0 +1,21 @@
+{
+  "name": "kid-games",
+  "private": true,
+  "type": "module",
+  "description": "Six skill-building games for kids aged 8-12: three in three.js (3D), three in Phaser (2D).",
+  "scripts": {
+    "dev": "vite --open /",
+    "glider": "vite --open /gravity-glider/",
+    "heist": "vite --open /toybox-heist/",
+    "arena": "vite --open /arena-crafter/",
+    "build": "vite build",
+    "preview": "vite preview --open /",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

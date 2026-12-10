@@ -1,0 +1,85 @@
+/* Arena Crafter UI: chunky, bright, playground colours. */
+:root {
+  --ink: #1d1640;
+  --glass: rgba(255, 255, 255, 0.86);
+  --pink: #ff6b9a; --blue: #4dc3ff; --yellow: #ffc83d; --green: #5dff7a;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #8fd3ff; font-family: var(--font); color: var(--ink); user-select: none; }
+canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; touch-action: none; }
+kbd {
+  display: inline-block; min-width: 1.8em; padding: 0.1em 0.45em; margin: 0 0.1em;
+  border-radius: 6px; background: #fff; color: var(--ink);
+  border: 2px solid rgba(29, 22, 64, 0.2); border-bottom-width: 4px;
+  font: 800 0.78em/1.2 var(--font); text-align: center; vertical-align: 0.1em;
+}
+
+#hud { position: fixed; inset: 14px 14px auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; pointer-events: none; }
+#hud[hidden], #hud[hidden] ~ #hotbar-wrap { display: none; }
+.hud-left, .hud-mid, .hud-right { display: flex; flex-direction: column; gap: 8px; }
+.hud-left { align-items: flex-start; }
+.hud-mid { align-items: center; }
+.hud-right { align-items: flex-end; }
+/* 44px pill, 8px inset -> 28px tag radius 14 = 22 - 8 (concentric). */
+.bar-pill { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px 0 8px; border-radius: 22px; background: var(--glass); }
+.tag { display: grid; place-items: center; height: 28px; padding: 0 10px; border-radius: 14px; font-weight: 900; font-size: 13px; color: #fff; }
+.tag.hp { background: var(--pink); }
+.tag.foam { background: #e0a400; }
+.bar { width: min(220px, 24vw); height: 14px; border-radius: 7px; background: rgba(29, 22, 64, 0.12); overflow: hidden; }
+#hp-fill, #foam-fill { height: 100%; border-radius: 7px; transition: width 0.1s linear; }
+#hp-fill { background: linear-gradient(90deg, #ff4d7d, #ff8fb1); }
+#hp-fill[data-low="1"] { animation: blink 0.5s infinite alternate; }
+@keyframes blink { to { opacity: 0.4; } }
+#foam-fill { background: linear-gradient(90deg, #ffc83d, #fff08a); }
+#foam-num { min-width: 2.2ch; font-size: 18px; font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 22px; background: var(--glass); font-weight: 900; font-size: 20px; }
+.pill.score span { font-size: 13px; opacity: 0.6; }
+.pill.score b { font-variant-numeric: tabular-nums; }
+.sub-pill { padding: 6px 14px; border-radius: 14px; background: var(--glass); font-weight: 800; font-size: 14px; }
+.dash[data-ready="0"] { opacity: 0.4; }
+
+#hotbar-wrap { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+#hotbar { display: flex; gap: 8px; padding: 8px; border-radius: 26px; background: var(--glass); }
+/* Hotbar 26px radius, 8px inset -> slots radius 18 (concentric). */
+.slot { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 14px 0 10px; border-radius: 18px; border: 3px solid transparent; font-weight: 800; }
+.slot.on { border-color: var(--ink); background: #fff; }
+.slot.poor { opacity: 0.45; }
+.slot .cost { padding: 2px 8px; border-radius: 10px; background: #ffe58a; font-size: 13px; }
+.icon { width: 24px; height: 24px; border-radius: 6px; }
+.icon.wall { background: linear-gradient(135deg, var(--pink), var(--yellow)); }
+.icon.pad { border-radius: 12px; background: radial-gradient(circle, var(--green) 35%, #2a2a2a 40%); }
+.icon.turret { background: var(--blue); clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }
+.hint { padding: 4px 12px; border-radius: 12px; background: rgba(29, 22, 64, 0.6); color: #fff; font-size: 12px; font-weight: 700; }
+
+#banner-wrap { position: fixed; left: 50%; top: 26%; transform: translate(-50%, -50%) scale(0.8); text-align: center; opacity: 0; transition: all 0.25s; pointer-events: none; }
+#banner-wrap.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+#banner { font-size: clamp(36px, 6vw, 64px); font-weight: 900; color: #fff; text-shadow: 0 5px 0 var(--ink), 0 0 30px rgba(255, 255, 255, 0.5); }
+#banner-sub { display: inline-block; margin-top: 6px; padding: 8px 16px; border-radius: 16px; background: var(--glass); font-weight: 800; font-size: 16px; }
+
+#flash { position: fixed; inset: 0; opacity: 0; pointer-events: none; }
+#flash.go { animation: flash 0.4s ease-out; }
+@keyframes flash { from { opacity: 1; } to { opacity: 0; } }
+
+.loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 800; background: #8fd3ff; }
+.loading[hidden] { display: none; }
+.screen { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(760px, 94vw); padding: 32px 36px 28px; border-radius: 32px; background: var(--glass); backdrop-filter: blur(10px); box-shadow: 0 24px 60px rgba(30, 20, 80, 0.25); text-align: center; }
+.screen[hidden] { display: none; }
+h1 { margin: 0; font-size: clamp(44px, 8vw, 72px); font-weight: 900; line-height: 1; }
+h1 span { color: var(--pink); }
+h2 { margin: 0 0 18px; font-size: 44px; font-weight: 900; }
+.sub { margin: 10px 0 20px; font-size: 18px; font-weight: 600; opacity: 0.75; }
+.howto { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.howto div { display: flex; gap: 14px; align-items: baseline; padding: 12px 16px; border-radius: 18px; background: #fff; font-size: 15px; font-weight: 600; }
+.howto b { min-width: 52px; font-weight: 900; color: var(--pink); }
+.best { min-height: 1.2em; margin: 16px 0; font-weight: 700; opacity: 0.8; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 12px 0 28px; border-radius: 28px; border: 0; background: var(--ink); color: #fff; font: 900 22px/1 var(--font); cursor: pointer; }
+.btn kbd { border-radius: 16px; height: 32px; display: inline-flex; align-items: center; vertical-align: 0; }
+#resume { padding-right: 28px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.stats div { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 18px; background: #fff; }
+.stats span { font-size: 13px; font-weight: 700; opacity: 0.6; }
+.stats b { font-size: 26px; font-weight: 900; }
+.mute, .back { position: fixed; bottom: 14px; padding: 8px 14px; border-radius: 16px; background: var(--glass); color: var(--ink); font: 700 14px/1.2 var(--font); text-decoration: none; border: 0; cursor: pointer; }
+.mute { right: 14px; }
+.back { left: 14px; }
