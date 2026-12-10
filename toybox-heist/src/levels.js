@@ -62,7 +62,7 @@ export const TOYS = {
 export const LEVELS = [
   {
     name: 'Night 1: The Patrol',
-    hint: 'Sneak past the robot vacuum. Hide under the desk or a chair if it gets close.',
+    hint: 'Dodge the vacuum. Hide under furniture.',
     toys: [
       { toy: 'beach-ball', at: [2, 1.5] },
       { toy: 'skateboard', at: [6, -15.5], floor: true },
@@ -76,7 +76,7 @@ export const LEVELS = [
   },
   {
     name: 'Night 2: Double Shift',
-    hint: 'Two robots now. Press Q to throw a wind-up decoy and lure them away.',
+    hint: 'Two robots. <kbd>Q</kbd> throws a decoy.',
     toys: [
       { toy: 'guitar', at: [8.5, -15.5] },
       { toy: 'spring-rider', at: [-8, -15.7] },
@@ -92,7 +92,7 @@ export const LEVELS = [
   },
   {
     name: 'Night 3: The Cat Wakes',
-    hint: 'The cat sleeps... until you make noise. The drone sees everything it lights up.',
+    hint: "Don't wake the cat. Stay out of the light.",
     toys: [
       { toy: 'owlbear-miniature', at: [-20.5, 11] },
       { toy: 'guitar', at: [17, -16.4] },

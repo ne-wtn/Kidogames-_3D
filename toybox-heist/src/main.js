@@ -3,6 +3,9 @@
 // Reading order: levels.js (data) -> guards.js (brains) -> room.js (ray helpers) ->
 // hero.js (movement) -> this file.
 import * as THREE from 'three';
+import '@fontsource/luckiest-guy';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/900.css';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';

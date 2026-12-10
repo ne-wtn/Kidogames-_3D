@@ -3,6 +3,9 @@
 // Reading order for learning: frame.js (the 4 surfaces) -> player.js (flips) ->
 // track.js (course) -> world.js (meshes) -> this file.
 import * as THREE from 'three';
+import '@fontsource/russo-one';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/900.css';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';

@@ -32,20 +32,29 @@
 
   <div id="loading" class="loading">Loading…</div>
 
-  <section id="title" class="screen" hidden>
-    <h1>Toybox <span>Heist</span></h1>
-    <p class="sub">Your toys got confiscated. Sneak across the bedroom and steal them back.</p>
+  <section id="title" class="screen title-screen" hidden>
+    <h1 class="logo">Toybox <span>Heist</span></h1>
+    <p class="tagline">They took your toys. Tonight, you take them back.</p>
+    <div class="chips">
+      <div class="chip"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+      <div class="chip"><kbd>C</kbd><span>Sneak</span></div>
+      <div class="chip"><kbd>E</kbd><span>Grapple</span></div>
+      <div class="chip"><kbd>Q</kbd><span>Decoy</span></div>
+    </div>
     <div id="cards" class="cards"></div>
-    <ul class="controls">
-      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</li>
-      <li><kbd>Shift</kbd> run (noisy)</li>
-      <li><kbd>C</kbd> sneak</li>
-      <li><kbd>Space</kbd> jump</li>
-      <li><kbd>E</kbd> grapple</li>
-      <li><kbd>Q</kbd> decoy</li>
-      <li>drag mouse: turn camera</li>
-    </ul>
+    <p class="press">Pick a night · <kbd>Enter</kbd></p>
+    <details class="more">
+      <summary>All controls</summary>
+      <ul class="controls">
+        <li><kbd>Shift</kbd> run (noisy!)</li>
+        <li><kbd>Space</kbd> jump</li>
+        <li>Drag mouse: turn camera</li>
+        <li><kbd>P</kbd> pause</li>
+        <li><kbd>M</kbd> mute</li>
+      </ul>
+    </details>
   </section>
+  <div id="backdrop"></div>
 
   <section id="pause" class="screen" hidden>
     <h2>Paused</h2>

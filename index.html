@@ -3,48 +3,152 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kid Games</title>
+  <title>Kido Games</title>
+  <link rel="icon" href="data:," />
+  <script type="module">
+    // Fonts are bundled by Vite from npm (@fontsource), so the page works offline.
+    import '@fontsource/lilita-one';
+    import '@fontsource/russo-one';
+    import '@fontsource/luckiest-guy';
+    import '@fontsource/bungee';
+    import '@fontsource/nunito/700.css';
+    import '@fontsource/nunito/900.css';
+  </script>
   <style>
+    :root {
+      --ink: #160f33;
+      --display: "Lilita One", "Segoe UI Black", sans-serif;
+      --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1640;
-      background: linear-gradient(160deg, #3a7bd5 0%, #ffd1c2 60%, #b28dff 100%); padding: 48px 24px; }
-    h1 { margin: 0 0 6px; text-align: center; font-size: 56px; font-weight: 900; color: #fff; text-shadow: 0 4px 0 rgba(29,22,64,.25); }
-    p.sub { margin: 0 0 32px; text-align: center; font-weight: 700; color: #fff; opacity: .9; }
-    h2 { max-width: 1040px; margin: 28px auto 12px; font-size: 18px; text-transform: uppercase; letter-spacing: 2px; color: #fff; }
-    .grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    /* Card radius 24, padding 16 -> swatch radius 8 (concentric). */
-    .game { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 24px; background: rgba(255,255,255,.88);
-      text-decoration: none; color: inherit; transition: transform .12s; }
-    a.game:hover { transform: translateY(-4px); }
-    .swatch { height: 120px; border-radius: 8px; display: grid; place-items: center; font-size: 26px; font-weight: 900; color: #fff; }
-    .game h3 { margin: 0; font-size: 22px; }
-    .game span { font-size: 14px; font-weight: 600; opacity: .7; }
-    .soon { opacity: .55; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff; font-family: var(--body);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, #ff5cf0 0%, transparent 60%),
+        radial-gradient(900px 600px at 100% 10%, #3ec5ff 0%, transparent 55%),
+        radial-gradient(900px 700px at 50% 120%, #ffb800 0%, transparent 55%),
+        #241a5c;
+      background-attachment: fixed;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 56px 24px 72px; }
+
+    header { text-align: center; margin-bottom: 40px; }
+    h1 {
+      margin: 0; font: 400 clamp(64px, 12vw, 132px)/0.9 var(--display); letter-spacing: 1px;
+      text-shadow: 0 8px 0 var(--ink), 0 0 50px rgba(255, 255, 255, 0.35);
+      animation: drop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+    }
+    h1 span { color: #ffe14d; }
+    .tagline { margin: 18px 0 0; font: 400 clamp(22px, 3.4vw, 34px)/1.1 var(--display); color: #ffe9fb; animation: drop 0.7s 0.15s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-40px) scale(0.9); } }
+
+    h2 { display: flex; align-items: center; gap: 14px; margin: 44px 0 16px; font: 400 28px/1 var(--display); letter-spacing: 1px; }
+    h2::after { content: ""; flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
+
+    /* Card radius 26 and 8px inset -> image radius 18 (concentric). */
+    .card {
+      position: relative; display: flex; flex-direction: column; gap: 14px;
+      padding: 8px 8px 18px; border-radius: 26px; background: #fff; color: var(--ink);
+      text-decoration: none; box-shadow: 0 14px 0 rgba(22, 15, 51, 0.35), 0 24px 50px rgba(22, 15, 51, 0.35);
+      transition: transform 0.18s, box-shadow 0.18s;
+      animation: rise 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    }
+    .card:nth-child(2) { animation-delay: 0.08s; }
+    .card:nth-child(3) { animation-delay: 0.16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+    a.card:hover { transform: translateY(-8px) rotate(-0.6deg); box-shadow: 0 20px 0 rgba(22, 15, 51, 0.35), 0 34px 60px rgba(22, 15, 51, 0.45); }
+    .shot { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--g); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    a.card:hover .shot img { transform: scale(1.08); }
+    .shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(10, 6, 30, 0.85)); }
+    .shot .name {
+      position: absolute; left: 18px; right: 18px; bottom: 12px; z-index: 1;
+      font-size: clamp(28px, 3.2vw, 36px); line-height: 1; color: #fff;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+    }
+    .shot .badge { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 6px 12px; border-radius: 10px; background: rgba(10, 6, 30, 0.7); font: 900 12px/1 var(--body); letter-spacing: 1px; color: #fff; }
+    .body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 0 12px; }
+    .line { margin: 0; font: 400 21px/1.15 var(--display); color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { padding: 5px 10px; border-radius: 10px; background: #f0ecff; font: 900 12px/1 var(--body); color: #5b4bb8; }
+    .play {
+      align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+      height: 44px; padding: 0 22px; border-radius: 22px; background: var(--accent); color: #fff;
+      font: 400 20px/1 var(--display); letter-spacing: 1px; box-shadow: 0 5px 0 rgba(22, 15, 51, 0.3);
+    }
+    a.card:hover .play { filter: brightness(1.1); }
+
+    .soon .shot { display: block; }
+    .soon .shot::before {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0 18px, transparent 18px 36px);
+    }
+    .soon .ribbon { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 6px 12px; border-radius: 10px; background: rgba(10, 6, 30, 0.7); color: #fff; font: 900 12px/1 var(--body); letter-spacing: 1px; }
+    .soon { opacity: 0.9; }
+    .soon .name { font-family: var(--display); letter-spacing: 1px; }
+
+    .f-glider { font-family: "Russo One", sans-serif; }
+    .f-heist { font-family: "Luckiest Guy", cursive; letter-spacing: 1px; }
+    .f-arena { font-family: "Bungee", sans-serif; }
+
+    footer { margin-top: 56px; text-align: center; font-weight: 700; opacity: 0.7; font-size: 14px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-  <h1>Kid Games</h1>
-  <p class="sub">Six games that quietly sharpen your reflexes and your brain.</p>
-  <h2>3D</h2>
-  <div class="grid">
-    <a class="game" href="./gravity-glider/">
-      <div class="swatch" style="background:linear-gradient(135deg,#3ec5ff,#ff5cf0)">Gravity Glider</div>
-      <h3>Gravity Glider</h3><span>Reflexes · predicting where you'll land</span>
-    </a>
-    <a class="game" href="./toybox-heist/">
-      <div class="swatch" style="background:linear-gradient(135deg,#17123a,#3b4a8c 60%,#ffd23c)">Toybox Heist</div>
-      <h3>Toybox Heist</h3><span>Observation · timing · using cover</span>
-    </a>
-    <a class="game" href="./arena-crafter/">
-      <div class="swatch" style="background:linear-gradient(135deg,#ff6b9a,#ffc83d 50%,#4dc3ff)">Arena Crafter</div>
-      <h3>Arena Crafter</h3><span>Multitasking · positioning · fast building</span>
-    </a>
-  </div>
-  <h2>2D</h2>
-  <div class="grid">
-    <div class="game soon"><div class="swatch" style="background:#8a7fb5">Coming soon</div><h3>Cyber-Dash Rhythm</h3><span>Timing · patterns</span></div>
-    <div class="game soon"><div class="swatch" style="background:#8a7fb5">Coming soon</div><h3>Slime-Slingers</h3><span>Angles · chain reactions</span></div>
-    <div class="game soon"><div class="swatch" style="background:#8a7fb5">Coming soon</div><h3>Keystroke Knight</h3><span>Typing speed · priorities</span></div>
-  </div>
+  <main>
+    <header>
+      <h1>KIDO <span>GAMES</span></h1>
+      <p class="tagline">Six games. Zero boring.</p>
+    </header>
+
+    <h2>3D worlds</h2>
+    <div class="grid">
+      <a class="card" href="./gravity-glider/" style="--accent:#2a8cff">
+        <div class="shot"><img src="./gravity-glider/cover.jpg" alt="Hover-boarding through a tube of floating ruins" /><span class="badge">3D</span><span class="name f-glider">Gravity Glider</span></div>
+        <div class="body">
+          <p class="line">Gravity is optional. Falling is not.</p>
+          <div class="tags"><span>Reflexes</span><span>Split-second choices</span></div>
+          <span class="play">Play ▶</span>
+        </div>
+      </a>
+      <a class="card" href="./toybox-heist/" style="--accent:#7a4dff">
+        <div class="shot"><img src="./toybox-heist/cover.jpg" alt="Sneaking past a cat and a robot vacuum at night" /><span class="badge">3D</span><span class="name f-heist">Toybox Heist</span></div>
+        <div class="body">
+          <p class="line">They took your toys. Tonight, you take them back.</p>
+          <div class="tags"><span>Timing</span><span>Sharp eyes</span></div>
+          <span class="play">Play ▶</span>
+        </div>
+      </a>
+      <a class="card" href="./arena-crafter/" style="--accent:#ff3d7f">
+        <div class="shot"><img src="./arena-crafter/cover.jpg" alt="Foam walls, a turret and a robot popping into confetti" /><span class="badge">3D</span><span class="name f-arena">Arena Crafter</span></div>
+        <div class="body">
+          <p class="line">Build fast. Blast faster. Survive the swarm.</p>
+          <div class="tags"><span>Tactics</span><span>Multitasking</span></div>
+          <span class="play">Play ▶</span>
+        </div>
+      </a>
+    </div>
+
+    <h2>2D arcade</h2>
+    <div class="grid">
+      <div class="card soon" style="--accent:#00b3a4;--g:linear-gradient(135deg,#0b0630,#ff2bd6 55%,#00f0ff)">
+        <div class="shot"><span class="ribbon">COMING SOON</span><span class="name">Cyber-Dash Rhythm</span></div>
+        <div class="body"><p class="line">Every beat is a blade. Stay on it.</p><div class="tags"><span>Rhythm</span><span>Focus</span></div></div>
+      </div>
+      <div class="card soon" style="--accent:#2fb84a;--g:linear-gradient(135deg,#2fb84a,#c6ff3d 55%,#ffb800)">
+        <div class="shot"><span class="ribbon">COMING SOON</span><span class="name">Slime-Slingers</span></div>
+        <div class="body"><p class="line">Stretch. Aim. Let the chaos bounce.</p><div class="tags"><span>Angles</span><span>Chain reactions</span></div></div>
+      </div>
+      <div class="card soon" style="--accent:#e2551f;--g:linear-gradient(135deg,#3a1d0a,#e2551f 55%,#ffd23c)">
+        <div class="shot"><span class="ribbon">COMING SOON</span><span class="name">Keystroke Knight</span></div>
+        <div class="body"><p class="line">The goblins are coming. Type like a legend.</p><div class="tags"><span>Speed</span><span>Priorities</span></div></div>
+      </div>
+    </div>
+
+    <footer>3D models by Polyfork (CC BY 4.0). Everything else made in code.</footer>
+  </main>
 </body>
 </html>

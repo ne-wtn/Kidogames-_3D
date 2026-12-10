@@ -4,7 +4,8 @@
   --dark: #17123a;
   --glass: rgba(23, 18, 58, 0.78);
   --gold: #ffd23c;
-  --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --display: "Luckiest Guy", "Segoe UI Black", cursive;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1230; font-family: var(--font); color: var(--ink); }
@@ -135,3 +136,50 @@ h2 { margin: 0 0 16px; font-size: 44px; font-weight: 900; }
 .mute { right: 14px; }
 .back { left: 14px; }
 @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+
+/* ---------- UI refresh: display font, poster title screen ---------- */
+h1, h2, #banner, .card .name, .num, .btn, .stats b, #level-name, .goal { font-family: var(--display); font-weight: 400; letter-spacing: 1px; }
+#toast b { font-family: var(--display); font-weight: 400; letter-spacing: 0.5px; }
+
+#backdrop {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(13, 18, 48, 0.2), rgba(13, 18, 48, 0.85)), url("../cover.jpg") center / cover;
+  animation: kenburns 26s ease-in-out infinite alternate;
+}
+#title[hidden] + #backdrop { display: none; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12) translate(1%, -1%); } }
+.screen { z-index: 2; }
+
+.logo {
+  font-size: clamp(56px, 10vw, 96px); line-height: 0.95; text-shadow: 0 6px 0 #0b0820, 0 0 40px rgba(255, 210, 60, 0.35);
+  animation: sneak 0.8s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes sneak { from { opacity: 0; transform: translateX(-60px) skewX(12deg); } }
+.tagline {
+  margin: 14px auto 22px; max-width: 620px; text-wrap: balance; font: 400 clamp(20px, 3vw, 28px)/1.15 var(--display); letter-spacing: 0.5px; color: var(--gold);
+  animation: fade 0.8s 0.25s both;
+}
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+
+.chips { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+/* Chip 22px radius, 8px inset -> key caps radius 14 (concentric). */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 16px 0 8px;
+  border-radius: 22px; background: rgba(255, 255, 255, 0.12); font-weight: 900; font-size: 17px;
+}
+.chip kbd { height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; vertical-align: 0; margin: 0; }
+.chip span { margin-left: 6px; }
+
+.card .name { font-size: 22px; }
+.press { margin: 18px 0 0; font-weight: 900; font-size: 16px; color: var(--gold); animation: glow 1.5s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: 0.45; } }
+.btn { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); transition: transform 0.1s; }
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+
+.more { margin-top: 14px; font-size: 14px; font-weight: 700; }
+.more summary { cursor: pointer; opacity: 0.7; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: " ▾"; }
+.more[open] summary::after { content: " ▴"; }
+.more .controls { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

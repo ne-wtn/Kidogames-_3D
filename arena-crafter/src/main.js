@@ -2,6 +2,9 @@
 //
 // Reading order: grid.js (cells + flow fields) -> bots.js (bot brains, waves) -> this file.
 import * as THREE from 'three';
+import '@fontsource/bungee';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/900.css';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -382,7 +385,7 @@ function beginBreak(seconds, text) {
   state = 'break';
   breakTimer = seconds;
   sound.intensity = 0;
-  banner(text, 'Build your defences. <kbd>Enter</kbd> to start now');
+  banner(text, 'Build time! · <kbd>Enter</kbd> to go');
 }
 
 function beginWave() {
@@ -655,7 +658,7 @@ function step(dt) {
     }
   } else if (state === 'break') {
     breakTimer -= dt;
-    ui.sub.innerHTML = `Build your defences: next wave in <b>${Math.ceil(breakTimer)}</b> · <kbd>Enter</kbd> to start now`;
+    ui.sub.innerHTML = `Next wave in <b>${Math.ceil(breakTimer)}</b> · <kbd>Enter</kbd> to go`;
     if (breakTimer <= 0) beginWave();
   }
 
@@ -917,4 +920,4 @@ renderer.setAnimationLoop(() => {
   composer.render();
 });
 
-window.ac = { get breakTimer() { return breakTimer; }, get state() { return state; }, get bots() { return bots; }, get player() { return player; }, get foam() { return foam; }, set foam(v) { foam = v; }, grid, mouse, placePiece, startGame, beginWave, get wave() { return wave; } };
+window.ac = { scene, camera, ghost, reticle, get breakTimer() { return breakTimer; }, get state() { return state; }, get bots() { return bots; }, get player() { return player; }, get foam() { return foam; }, set foam(v) { foam = v; }, grid, mouse, placePiece, startGame, beginWave, get wave() { return wave; } };

@@ -16,6 +16,7 @@ export class Particles {
     this.drag = new Float32Array(max);
     this.base = new Float32Array(max * 3);
     this.next = 0;
+    for (let i = 0; i < max; i++) this.pos[i * 3 + 1] = -100; // park unused particles out of sight
     this.fade = additive;          // additive particles fade by going dark
     this.gain = additive ? 2 : 1;  // ...and are boosted so bloom catches them
     const geo = new THREE.BufferGeometry();

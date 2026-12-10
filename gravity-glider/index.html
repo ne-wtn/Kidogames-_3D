@@ -25,20 +25,28 @@
 
   <div id="loading" class="loading">Loading…</div>
 
-  <section id="title" class="screen" hidden>
-    <h1>Gravity <span>Glider</span></h1>
-    <p class="sub">Flip gravity. Thread the rings. Don't fall off the sky.</p>
+  <section id="title" class="screen title-screen" hidden>
+    <h1 class="logo">Gravity <span>Glider</span></h1>
+    <p class="tagline">Gravity is optional. Falling is not.</p>
+    <div class="chips">
+      <div class="chip"><kbd>←</kbd><kbd>→</kbd><span>Steer</span></div>
+      <div class="chip"><kbd>Space</kbd><span>Flip</span></div>
+      <div class="chip"><kbd>Q</kbd><kbd>E</kbd><span>Walls</span></div>
+    </div>
     <div id="cards" class="cards"></div>
     <p id="bank" class="bank"></p>
-    <button id="play" class="btn">Ride <kbd>Space</kbd></button>
-    <ul class="controls">
-      <li><kbd>←</kbd><kbd>→</kbd> steer</li>
-      <li><kbd>Space</kbd> flip across</li>
-      <li><kbd>Q</kbd><kbd>E</kbd> flip to walls</li>
-      <li><kbd>↓</kbd> spin trick in the air</li>
-      <li><kbd>P</kbd> pause</li>
-    </ul>
+    <button id="play" class="btn pulse">Ride <kbd>Space</kbd></button>
+    <details class="more">
+      <summary>All controls</summary>
+      <ul class="controls">
+        <li><kbd>↓</kbd> spin trick</li>
+        <li><kbd>P</kbd> pause</li>
+        <li><kbd>M</kbd> mute</li>
+        <li>Touch: hold a side to steer, swipe to flip</li>
+      </ul>
+    </details>
   </section>
+  <div id="backdrop"></div>
 
   <section id="pause" class="screen" hidden>
     <h2>Paused</h2>
